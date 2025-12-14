@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>今日のランチメーカー</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 320px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    #result {
+      margin: 20px 0;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #e65100;
+      min-height: 1.5em;
+    }
+
+    button {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🍽 今日のランチ</h1>
+    <p>迷ったらこれ！</p>
+    <div id="result">👇 ボタンを押してね</div>
+    <button onclick="recommendLunch()">おすすめを見る</button>
+  </div>
+
+  <script>
+    function recommendLunch() {
+      const lunches = [
+        "🍜 ラーメン",
+        "🍛 カレー",
+        "🍣 寿司",
+        "🍱 定食",
+        "🍔 ハンバーガー",
+        "🍝 パスタ",
+        "🥗 ヘルシーサラダ",
+        "🍳 オムライス",
+        "🥩 焼肉",
+        "🍕 ピザ"
+      ];
+
+      const random = Math.floor(Math.random() * lunches.length);
+      document.getElementById("result").textContent = lunches[random];
+    }
+  </script>
+
+</body>
+</html>
